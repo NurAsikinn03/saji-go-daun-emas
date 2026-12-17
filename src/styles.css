@@ -30,6 +30,11 @@
  */
 
 @theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-leaf: var(--leaf);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,39 +78,42 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --radius: 0.875rem;
+  --background: oklch(0.975 0.022 150);
+  --foreground: oklch(0.24 0.05 157);
+  --card: oklch(0.995 0.006 140);
+  --card-foreground: oklch(0.24 0.05 157);
+  --popover: oklch(0.995 0.006 140);
+  --popover-foreground: oklch(0.24 0.05 157);
+  --primary: oklch(0.36 0.085 157);
+  --primary-foreground: oklch(0.985 0.02 100);
+  --secondary: oklch(0.935 0.035 150);
+  --secondary-foreground: oklch(0.3 0.07 157);
+  --muted: oklch(0.945 0.025 150);
+  --muted-foreground: oklch(0.46 0.045 157);
+  --accent: oklch(0.93 0.065 92);
+  --accent-foreground: oklch(0.32 0.07 100);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.985 0.01 100);
+  --border: oklch(0.885 0.035 150);
+  --input: oklch(0.86 0.04 150);
+  --ring: oklch(0.74 0.13 86);
+  --gold: oklch(0.77 0.135 86);
+  --gold-foreground: oklch(0.25 0.055 157);
+  --leaf: oklch(0.29 0.075 157);
+  --chart-1: oklch(0.36 0.085 157);
+  --chart-2: oklch(0.77 0.135 86);
+  --chart-3: oklch(0.55 0.1 150);
+  --chart-4: oklch(0.85 0.1 92);
+  --chart-5: oklch(0.45 0.06 180);
+  --sidebar: oklch(0.985 0.012 150);
+  --sidebar-foreground: oklch(0.24 0.05 157);
+  --sidebar-primary: oklch(0.36 0.085 157);
+  --sidebar-primary-foreground: oklch(0.985 0.02 100);
+  --sidebar-accent: oklch(0.935 0.035 150);
+  --sidebar-accent-foreground: oklch(0.3 0.07 157);
+  --sidebar-border: oklch(0.885 0.035 150);
+  --sidebar-ring: oklch(0.74 0.13 86);
 }
 
 .dark {
@@ -152,5 +160,44 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Banana-leaf banner: dark green with mirrored vein lines and a gold midrib. */
+@utility leaf-banner {
+  background-color: var(--leaf);
+  background-image:
+    linear-gradient(to bottom, color-mix(in oklab, var(--gold) 55%, transparent), color-mix(in oklab, var(--gold) 15%, transparent)),
+    repeating-linear-gradient(62deg, transparent 0 20px, oklch(1 0 0 / 0.07) 20px 22px),
+    repeating-linear-gradient(118deg, transparent 0 20px, oklch(1 0 0 / 0.07) 20px 22px),
+    linear-gradient(135deg, var(--leaf), var(--primary));
+  background-size:
+    2px 100%,
+    50% 100%,
+    50% 100%,
+    100% 100%;
+  background-position:
+    center,
+    left,
+    right,
+    center;
+  background-repeat: no-repeat;
+  color: var(--primary-foreground);
+}
+
+@utility card-leaf {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 30px -18px color-mix(in oklab, var(--primary) 45%, transparent);
 }

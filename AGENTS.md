@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## SajiGo decisions
+- Data is read and written from the browser with the generated Cloud client; access is enforced by row-level policies (owner or `has_role(..., 'admin')`), not by server functions. Why: keeps one access rule per table.
+- Order totals, package snapshot and initial status are set by the `orders_before_insert` database trigger; the UI total is display only. Why: clients must not set prices.
+- Signed-in pages live under `src/routes/_authenticated/`; admin pages under `_authenticated/admin/`, gated by `isAdmin` from the layout's route context.
+- A username without "@" on the sign-in form maps to `<username>@sajigo.app`. Why: auth requires an email; admin signs in by username.
+- Packages store an illustration key (`packages.image`) resolved by `src/lib/menu-images.ts`. Why: illustrations are bundled assets.
